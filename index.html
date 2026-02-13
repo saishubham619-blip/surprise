@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Surprise</title>
+
+<style>
+body{
+margin:0;
+min-height:100vh;
+font-family:Futura, Arial, sans-serif;
+display:flex;
+align-items:center;
+justify-content:center;
+background:#ffc0d9;
+overflow:hidden;
+}
+
+/* Question box */
+.box{
+background:rgba(255,255,255,0.9);
+padding:30px;
+border-radius:25px;
+box-shadow:0 0 25px rgba(0,0,0,.2);
+text-align:center;
+animation:fadeIn 1s;
+}
+
+.options{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+margin-top:20px;
+}
+
+.options button{
+animation:float 2s ease-in-out infinite alternate;
+}
+.options button:nth-child(2){animation-delay:.3s}
+.options button:nth-child(3){animation-delay:.6s}
+.options button:nth-child(4){animation-delay:.9s}
+
+@keyframes float{
+from{transform:translateY(0px)}
+to{transform:translateY(-8px)}
+}
+
+button{
+padding:12px;
+border:none;
+border-radius:20px;
+background:#ff5fa2;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+.hidden{display:none;}
+
+#container{
+position:relative;
+width:400px;
+height:500px;
+}
+
+#photo{
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:20px;
+}
+
+/* PETALS */
+.petal{
+position:absolute;
+width:20px;
+height:30px;
+background:radial-gradient(circle at 30% 30%, #fff, #ff8fb1);
+border-radius:50% 50% 50% 50%;
+transform:rotate(45deg);
+animation:fly 4s forwards;
+}
+
+@keyframes fly{
+to{
+transform:translateY(-600px) rotate(360deg) scale(0);
+opacity:0;
+}
+}
+
+#text{
+position:absolute;
+bottom:-60px;
+width:100%;
+text-align:center;
+font-size:28px;
+color:#ff2f7d;
+opacity:0;
+animation:show 2s forwards;
+animation-delay:4s;
+}
+
+@keyframes show{
+to{opacity:1;}
+}
+
+@keyframes fadeIn{
+from{opacity:0}
+to{opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<div id="q1" class="box">
+<h2>State your name</h2>
+<div class="options">
+<button onclick="check(1,'a')">a. wife</button>
+<button onclick="check(1,'b')">b. a</button>
+<button onclick="check(1,'c')">c. b</button>
+<button onclick="check(1,'d')">d. your wife</button>
+</div>
+</div>
+
+<div id="q2" class="box hidden">
+<h2>How many kids you want?</h2>
+<div class="options">
+<button onclick="check(2,'a')">a. one</button>
+<button onclick="check(2,'b')">b. twins</button>
+<button onclick="check(2,'c')">c. triplets</button>
+<button onclick="check(2,'d')">d. all of the above</button>
+</div>
+</div>
+
+<div id="q3" class="box hidden">
+<h2>When are we getting married?</h2>
+<div class="options">
+<button onclick="check(3,'a')">a. 2029</button>
+<button onclick="check(3,'b')">b. 2028</button>
+<button onclick="check(3,'c')">c. 2025</button>
+<button onclick="check(3,'d')">d. already married</button>
+</div>
+</div>
+
+<div id="q4" class="box hidden">
+<h2>To unlock the surprise…</h2>
+<p>💋 Kiss the person who sent you this 💋</p>
+<button onclick="startSurprise()">See Surprise</button>
+</div>
+
+<div id="surprise" class="hidden">
+<div id="container">
+<img id="photo" src="photo.jpg">
+<div id="text">Be my wife forever ❤️</div>
+</div>
+</div>
+
+<script>
+const answers={1:'d',2:'d',3:'d'};
+
+function check(q,v){
+if(answers[q]==v){
+document.getElementById("q"+q).classList.add("hidden");
+document.getElementById("q"+(q+1)).classList.remove("hidden");
+}else alert("Wrong answer 😏");
+}
+
+function startSurprise(){
+document.getElementById("q4").classList.add("hidden");
+document.getElementById("surprise").classList.remove("hidden");
+
+const container=document.getElementById("container");
+const rows=25;
+const cols=20;
+
+for(let y=0;y<rows;y++){
+for(let x=0;x<cols;x++){
+let petal=document.createElement("div");
+petal.className="petal";
+petal.style.left=(x*(400/cols))+"px";
+petal.style.top=(y*(500/rows))+"px";
+petal.style.animationDelay=Math.random()*1.5+"s";
+container.appendChild(petal);
+}
+}
+}
+</script>
+
+</body>
+</html>
